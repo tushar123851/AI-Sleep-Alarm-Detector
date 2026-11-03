@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="AI Sleep Alarm Detector using OpenCV, MediaPipe and FastAPI">
+    <meta name="theme-color" content="#0f172a">
+
+    <title>{{ title }}</title>
+
+    <link rel="icon" type="image/png" href="/static/images/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- INITIAL LOADING OVERLAY -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-box">
+            <div class="loader"></div>
+            <p>Initializing AI Detection System...</p>
+        </div>
+    </div>
+
+    <!-- APPLICATION -->
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="brand-section">
+                <img
+                    src="/static/images/logo.png"
+                    alt="AI Sleep Alarm Detector Logo"
+                    class="brand-logo">
+
+                <div class="brand-content">
+                    <h1>AI Sleep Alarm Detector</h1>
+                    <p>
+                        Real-Time Sleep Detection using
+                        OpenCV, MediaPipe &amp; FastAPI
+                    </p>
+                </div>
+            </div>
+
+            <div class="system-indicator">
+                <span class="status-dot"></span>
+                <span id="system-indicator-text">System Online</span>
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="main-content">
+
+            <!-- CAMERA -->
+            <section class="camera-card">
+                <div class="section-header">
+                    <div>
+                        <h2>Live Detection</h2>
+                        <p>AI-powered real-time sleep monitoring</p>
+                    </div>
+                    <span class="live-badge">● LIVE</span>
+                </div>
+
+                <!-- CAMERA FEED -->
+                <div class="camera-container">
+                    <img
+                        id="video-feed"
+                        src="/video_feed"
+                        alt="Live Camera Feed"
+                        class="video-feed">
+
+                    <div class="camera-overlay">
+                        <span>● LIVE CAMERA</span>
+                    </div>
+
+                    <div id="camera-error" class="camera-error" hidden>
+                        Camera feed unavailable. Check your webcam and server.
+                    </div>
+                </div>
+
+                <p id="camera-status" role="status" aria-live="polite">
+                    Connecting to camera...
+                </p>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="statistics-grid">
+                <div class="stat-card">
+                    <span class="stat-label">STATUS</span>
+                    <strong id="status" class="stat-value status-awake">AWAKE</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">EYE ASPECT RATIO</span>
+                    <strong id="ear" class="stat-value">0.000</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">BLINKS</span>
+                    <strong id="blink-count" class="stat-value">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">SLEEP EVENTS</span>
+                    <strong id="sleep-events" class="stat-value">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">ALARM</span>
+                    <strong id="alarm-status" class="stat-value alarm-off">OFF</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">RUNNING TIME</span>
+                    <strong id="running-time" class="stat-value">0 sec</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">FPS</span>
+                    <strong id="fps" class="stat-value">0.0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">SYSTEM</span>
+                    <strong id="system-status" class="stat-value system-running">
+                        RUNNING
+                    </strong>
+                </div>
+            </section>
+
+            <!-- SOUND SETTINGS -->
+            <section class="control-panel">
+                <button
+                    id="enable-sound-btn"
+                    class="control-btn"
+                    type="button">
+                    🔊 Enable Browser Sound
+                </button>
+
+                <span id="sound-status">Browser sound is disabled</span>
+            </section>
+
+            <!-- DETECTION CONTROLS -->
+            <section class="control-panel">
+                <button
+                    id="start-btn"
+                    class="control-btn start-btn"
+                    type="button">
+                    ▶ Start Detection
+                </button>
+
+                <button
+                    id="stop-btn"
+                    class="control-btn stop-btn"
+                    type="button">
+                    ■ Stop Detection
+                </button>
+
+                <button
+                    id="reset-btn"
+                    class="control-btn reset-btn"
+                    type="button">
+                    ↻ Reset Statistics
+                </button>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>
+                AI Sleep Alarm Detector
+                <span>•</span>
+                Developed by
+                <strong>Tushar Vala</strong>
+            </p>
+            <p>© 2026</p>
+        </footer>
+
+    </div>
+
+    <!-- BROWSER ALARM AUDIO -->
+    <audio
+        id="browser-alarm"
+        src="/static/audio/alarm.mp3"
+        preload="auto"
+        loop>
+    </audio>
+
+    <!-- HIDE LOADING OVERLAY WHEN THE FIRST CAMERA FRAME ARRIVES -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const loading = document.getElementById("loading");
+            const videoFeed = document.getElementById("video-feed");
+            const cameraStatus = document.getElementById("camera-status");
+            const cameraError = document.getElementById("camera-error");
+
+            function hideLoading() {
+                if (loading) {
+                    loading.classList.add("hidden");
+                    loading.style.display = "none";
+                }
+            }
+
+            if (videoFeed) {
+                videoFeed.addEventListener("load", () => {
+                    hideLoading();
+
+                    if (cameraStatus) {
+                        cameraStatus.textContent = "Camera connected — live feed active";
+                    }
+
+                    if (cameraError) {
+                        cameraError.hidden = true;
+                    }
+                });
+
+                videoFeed.addEventListener("error", () => {
+                    hideLoading();
+
+                    if (cameraStatus) {
+                        cameraStatus.textContent = "Unable to display camera feed";
+                    }
+
+                    if (cameraError) {
+                        cameraError.hidden = false;
+                    }
+                });
+            }
+
+            // Do not leave the page covered if the browser never fires an image event.
+            window.setTimeout(hideLoading, 8000);
+        });
+    </script>
+
+    <!-- JAVASCRIPT -->
+    <script src="/static/js/dashboard.js"></script>
+    <script src="/static/js/camera.js"></script>
+    <script src="/static/js/detection.js"></script>
+    <script src="/static/js/alarm.js"></script>
+
+</body>
+</html>
