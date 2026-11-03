@@ -22,7 +22,7 @@
 ## 📸 Project Dashboard Preview
 
 <p align="center">
-  <img src="assets/dashboard-preview.png" alt="AI Sleep Alarm Detector Dashboard" width="100%">
+  <img src="assets/dashboard-preview.jpg" alt="AI Sleep Alarm Detector Dashboard" width="100%">
 </p>
 
 <p align="center">
