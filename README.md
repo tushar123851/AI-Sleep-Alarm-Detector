@@ -215,25 +215,17 @@ Streamlit displays live detection information, eye measurements and monitoring s
 
 ---
 
-## 📸 Project Preview
-
-Add your actual application screenshot to the `assets` folder.
-
-Recommended filename:
-
-`dashboard-preview.png`
-
-```html
-<p align="center">
-  <img src="assets/dashboard-preview.png"
-       alt="AI Sleep Alarm Detector Dashboard"
-       width="100%">
-</p>
-```
+## 📸 Project Dashboard Preview
 
 <p align="center">
-  <i>Live webcam monitoring, eye landmark detection and real-time sleep detection dashboard.</i>
+  <img src="assets/dashboard-preview.jpg" alt="AI Sleep Alarm Detector Dashboard" width="100%">
 </p>
+
+<p align="center">
+  <i>Live dashboard with webcam feed, face mesh, eye landmarks, EAR values and monitoring statistics.</i>
+</p>
+
+> Add your actual dashboard screenshot to an `assets` folder and name it `dashboard-preview.png` to display it here.
 
 ---
 
